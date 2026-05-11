@@ -1,6 +1,13 @@
 # AnroveTeledoc
 
-Тестовый API-сервис для учета клиентов: юридических лиц, ИП и учредителей юридических лиц.
+Тестовое задание для компании Teledoc.
+
+Исполнитель: Вегеле Андрей
+
+[![Email](https://img.shields.io/badge/Email-andrey%40vegele.ru-blue?style=flat&logo=gmail)](mailto:andrey@vegele.ru)
+[![Telegram](https://img.shields.io/badge/Telegram-%40anrove-26A5E4?style=flat&logo=telegram)](https://t.me/anrove)
+
+API-сервис для учета клиентов: юридических лиц, ИП и учредителей юридических лиц.
 
 ## Запуск
 
@@ -58,6 +65,12 @@ docker compose up -d --build
 - `Scrutor` регистрирует handlers в DI сканированием assembly, поэтому новые сценарии не нужно вручную добавлять в контейнер.
 
 Контроллеры остаются тонкими: принимают HTTP-данные, вызывают один handler и возвращают `EndpointResult`.
+
+## Настройки проекта
+
+- `Directory.Packages.props` держит версии NuGet-пакетов в одном месте.
+- `Directory.Build.props` задает общие правила сборки, nullable, analyzers, StyleCop и warnings-as-errors.
+- `.editorconfig` фиксирует стиль кода и форматирование для IDE и анализаторов.
 
 ## Дополнительно
 
