@@ -87,6 +87,7 @@ public sealed class GetClientsHandler(
                     Title = c.Title.Value,
                     Inn = c.Inn.Value,
                     Type = c.Type.ToString(),
+                    FoundersCount = readDbContext.ClientFoundersQueryable.Count(cf => cf.ClientId == c.Id),
                     CreatedAt = c.CreatedAt,
                     UpdatedAt = c.UpdatedAt,
                 })

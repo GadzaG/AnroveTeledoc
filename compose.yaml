@@ -104,8 +104,6 @@
 
   web-migrations:
     container_name: ${WEB_MIGRATIONS_CONTAINER_NAME}
-    image: ${WEB_IMAGE}
-    pull_policy: build
     build:
       context: .
       dockerfile: AnroveTeledoc.Web/Dockerfile

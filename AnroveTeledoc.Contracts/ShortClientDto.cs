@@ -10,6 +10,8 @@ public record ShortClientDto
 
     public string Type { get; init; }
 
+    public int FoundersCount { get; init; }
+
     public DateTime CreatedAt { get; init; }
 
     public DateTime UpdatedAt { get; init; }
