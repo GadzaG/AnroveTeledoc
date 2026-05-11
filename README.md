@@ -1,6 +1,13 @@
 # AnroveTeledoc
 
-Тестовый API-сервис для учета клиентов: юридических лиц, ИП и учредителей юридических лиц.
+Тестовое задание для компании Teledoc.
+
+Исполнитель: Вегеле Андрей
+
+[![Email](https://img.shields.io/badge/Email-andrey%40vegele.ru-blue?style=flat&logo=gmail)](mailto:andrey@vegele.ru)
+[![Telegram](https://img.shields.io/badge/Telegram-%40anrove-26A5E4?style=flat&logo=telegram)](https://t.me/anrove)
+
+API-сервис для учета клиентов: юридических лиц, ИП и учредителей юридических лиц.
 
 ## Запуск
 
@@ -59,16 +66,20 @@ docker compose up -d --build
 
 Контроллеры остаются тонкими: принимают HTTP-данные, вызывают один handler и возвращают `EndpointResult`.
 
+## Настройки проекта
+
+- `Directory.Packages.props` держит версии NuGet-пакетов в одном месте.
+- `Directory.Build.props` задает общие правила сборки, nullable, analyzers, StyleCop и warnings-as-errors.
+- `.editorconfig` фиксирует стиль кода и форматирование для IDE и анализаторов.
+
 ## Дополнительно
 
 - Redis-кеш для точечных чтений клиента и учредителя.
 - Seq и Serilog для логов.
 - Unit-тесты для value objects и доменных правил.
-
-## Чего не хватает
-
-- Интеграционных тестов для основных API-сценариев.
-- CI для сборки, тестов и проверки Docker-образов.
+- Интеграционные тесты основных API-сценариев через `WebApplicationFactory` и `Testcontainers`.
+- В интеграционных тестах поднимаются реальные PostgreSQL и Redis.
+- CI в GitHub Actions: restore, build, test и `docker compose build`.
 
 ## Примеры валидных ИНН
 
