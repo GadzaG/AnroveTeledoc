@@ -3,9 +3,7 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
-# dotenv files
-.env
-
+тз.pdf
 # User-specific files
 *.rsuser
 *.suo
