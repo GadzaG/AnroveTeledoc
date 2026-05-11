@@ -30,20 +30,34 @@ public class ClientConfiguration : IEntityTypeConfiguration<Client>
             .ValueGeneratedNever()
             .HasColumnName("id");
 
-        builder.Property(x => x.Title)
-            .HasConversion(
-                v => v.Value,
-                v => ClientTitle.Create(v).Value)
-            .HasMaxLength(ClientTitle.MAX_LENGTH)
-            .HasColumnName("title")
+        builder.OwnsOne(x => x.Title, b =>
+        {
+            b.Property(x => x.Value)
+                .HasMaxLength(ClientTitle.MAX_LENGTH)
+                .HasColumnName("title")
+                .IsRequired();
+
+            b.HasIndex(x => x.Value)
+                .IsUnique()
+                .HasDatabaseName(ClientIndexes.TITLE);
+        });
+
+        builder.Navigation(x => x.Title)
             .IsRequired();
 
-        builder.Property(x => x.Inn)
-            .HasConversion(
-                v => v.Value,
-                v => Inn.Create(v).Value)
-            .HasMaxLength(Inn.MAX_LENGTH)
-            .HasColumnName("inn")
+        builder.OwnsOne(x => x.Inn, b =>
+        {
+            b.Property(x => x.Value)
+                .HasMaxLength(Inn.MAX_LENGTH)
+                .HasColumnName("inn")
+                .IsRequired();
+
+            b.HasIndex(x => x.Value)
+                .IsUnique()
+                .HasDatabaseName(ClientIndexes.INN);
+        });
+
+        builder.Navigation(x => x.Inn)
             .IsRequired();
 
         builder.Property(x => x.Type)
@@ -61,14 +75,6 @@ public class ClientConfiguration : IEntityTypeConfiguration<Client>
             .HasColumnName("updated_at")
             .IsRequired()
             .HasDefaultValueSql("timezone('utc', now())");
-
-        builder.HasIndex(x => x.Title)
-            .IsUnique()
-            .HasDatabaseName(ClientIndexes.TITLE);
-
-        builder.HasIndex(x => x.Inn)
-            .IsUnique()
-            .HasDatabaseName(ClientIndexes.INN);
 
         builder.HasIndex(x => x.Type)
             .HasDatabaseName(ClientIndexes.TYPE);

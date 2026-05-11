@@ -1,4 +1,4 @@
-﻿using AnroveTeledoc.Domain.Models;
+using AnroveTeledoc.Domain.Models;
 
 namespace AnroveTeledoc.Application.Abstractions.Database;
 

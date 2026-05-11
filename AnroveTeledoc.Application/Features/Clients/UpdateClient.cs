@@ -71,7 +71,7 @@ public sealed class UpdateClientHandler(
         }
 
         bool titleAlreadyExists = await readDbContext.ClientsQueryable.AnyAsync(
-            c => c.Id != command.ClientId && c.Title == title,
+            c => c.Id != command.ClientId && c.Title.Value == title.Value,
             ct);
 
         if (titleAlreadyExists)
@@ -80,7 +80,7 @@ public sealed class UpdateClientHandler(
         }
 
         bool innAlreadyExists = await readDbContext.ClientsQueryable.AnyAsync(
-            c => c.Id != command.ClientId && c.Inn == inn,
+            c => c.Id != command.ClientId && c.Inn.Value == inn.Value,
             ct);
 
         if (innAlreadyExists)

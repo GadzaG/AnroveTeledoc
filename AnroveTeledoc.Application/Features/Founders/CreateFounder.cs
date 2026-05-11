@@ -51,7 +51,8 @@ public sealed class CreateFounderHandler(
         FullName? fullName = FullName.Create(command.FirstName, command.LastName, command.Patronymic).Value;
         Inn? inn = Inn.Create(command.Inn).Value;
 
-        Founder? founderWithSameInn = await readDbContext.FoundersQueryable.FirstOrDefaultAsync(f => f.Inn == inn, ct);
+        Founder? founderWithSameInn = await readDbContext.FoundersQueryable
+            .FirstOrDefaultAsync(f => f.Inn.Value == inn.Value, ct);
         if (founderWithSameInn != null)
         {
             return FoundersErrors.InnAlreadyExists();

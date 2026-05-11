@@ -28,12 +28,19 @@ public class FounderConfiguration : IEntityTypeConfiguration<Founder>
             .ValueGeneratedNever()
             .HasColumnName("id");
 
-        builder.Property(x => x.Inn)
-            .HasConversion(
-                v => v.Value,
-                v => Inn.Create(v).Value)
-            .HasMaxLength(Inn.MAX_LENGTH)
-            .HasColumnName("inn")
+        builder.OwnsOne(x => x.Inn, inn =>
+        {
+            inn.Property(x => x.Value)
+                .HasMaxLength(Inn.MAX_LENGTH)
+                .HasColumnName("inn")
+                .IsRequired();
+
+            inn.HasIndex(x => x.Value)
+                .IsUnique()
+                .HasDatabaseName(FounderIndexes.INN);
+        });
+
+        builder.Navigation(x => x.Inn)
             .IsRequired();
 
         builder.OwnsOne(x => x.FullName, fullName =>
@@ -74,10 +81,6 @@ public class FounderConfiguration : IEntityTypeConfiguration<Founder>
             .HasColumnName("updated_at")
             .IsRequired()
             .HasDefaultValueSql("timezone('utc', now())");
-
-        builder.HasIndex(x => x.Inn)
-            .IsUnique()
-            .HasDatabaseName(FounderIndexes.INN);
 
         builder.HasIndex(x => x.CreatedAt)
             .HasDatabaseName(FounderIndexes.CREATED_AT);

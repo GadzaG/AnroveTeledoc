@@ -34,18 +34,6 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("timezone('utc', now())");
 
-                    b.Property<string>("Inn")
-                        .IsRequired()
-                        .HasMaxLength(12)
-                        .HasColumnType("character varying(12)")
-                        .HasColumnName("inn");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)")
-                        .HasColumnName("title");
-
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(16)
@@ -63,14 +51,6 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
 
                     b.HasIndex("CreatedAt")
                         .HasDatabaseName("ix_clients_created_at");
-
-                    b.HasIndex("Inn")
-                        .IsUnique()
-                        .HasDatabaseName("ux_clients_inn");
-
-                    b.HasIndex("Title")
-                        .IsUnique()
-                        .HasDatabaseName("ux_clients_title");
 
                     b.HasIndex("Type")
                         .HasDatabaseName("ix_clients_type");
@@ -124,12 +104,6 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("timezone('utc', now())");
 
-                    b.Property<string>("Inn")
-                        .IsRequired()
-                        .HasMaxLength(12)
-                        .HasColumnType("character varying(12)")
-                        .HasColumnName("inn");
-
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
@@ -142,14 +116,65 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
                     b.HasIndex("CreatedAt")
                         .HasDatabaseName("ix_founders_created_at");
 
-                    b.HasIndex("Inn")
-                        .IsUnique()
-                        .HasDatabaseName("ux_founders_inn");
-
                     b.HasIndex("UpdatedAt")
                         .HasDatabaseName("ix_founders_updated_at");
 
                     b.ToTable("founders", (string)null);
+                });
+
+            modelBuilder.Entity("AnroveTeledoc.Domain.Models.Client", b =>
+                {
+                    b.OwnsOne("AnroveTeledoc.Domain.Models.ValueObjects.Inn", "Inn", b1 =>
+                        {
+                            b1.Property<Guid>("ClientId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(12)
+                                .HasColumnType("character varying(12)")
+                                .HasColumnName("inn");
+
+                            b1.HasKey("ClientId");
+
+                            b1.HasIndex("Value")
+                                .IsUnique()
+                                .HasDatabaseName("ux_clients_inn");
+
+                            b1.ToTable("clients");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ClientId");
+                        });
+
+                    b.OwnsOne("AnroveTeledoc.Domain.Models.ValueObjects.ClientTitle", "Title", b1 =>
+                        {
+                            b1.Property<Guid>("ClientId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(128)
+                                .HasColumnType("character varying(128)")
+                                .HasColumnName("title");
+
+                            b1.HasKey("ClientId");
+
+                            b1.HasIndex("Value")
+                                .IsUnique()
+                                .HasDatabaseName("ux_clients_title");
+
+                            b1.ToTable("clients");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ClientId");
+                        });
+
+                    b.Navigation("Inn")
+                        .IsRequired();
+
+                    b.Navigation("Title")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("AnroveTeledoc.Domain.Models.ClientFounder", b =>
@@ -171,6 +196,29 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
 
             modelBuilder.Entity("AnroveTeledoc.Domain.Models.Founder", b =>
                 {
+                    b.OwnsOne("AnroveTeledoc.Domain.Models.ValueObjects.Inn", "Inn", b1 =>
+                        {
+                            b1.Property<Guid>("FounderId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasMaxLength(12)
+                                .HasColumnType("character varying(12)")
+                                .HasColumnName("inn");
+
+                            b1.HasKey("FounderId");
+
+                            b1.HasIndex("Value")
+                                .IsUnique()
+                                .HasDatabaseName("ux_founders_inn");
+
+                            b1.ToTable("founders");
+
+                            b1.WithOwner()
+                                .HasForeignKey("FounderId");
+                        });
+
                     b.OwnsOne("AnroveTeledoc.Domain.Models.ValueObjects.FullName", "FullName", b1 =>
                         {
                             b1.Property<Guid>("FounderId")
@@ -205,6 +253,9 @@ namespace AnroveTeledoc.Infrastructure.Postgres.Migrations
                         });
 
                     b.Navigation("FullName")
+                        .IsRequired();
+
+                    b.Navigation("Inn")
                         .IsRequired();
                 });
 #pragma warning restore 612, 618

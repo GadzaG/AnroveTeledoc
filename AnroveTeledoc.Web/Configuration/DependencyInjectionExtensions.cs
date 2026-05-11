@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 using AnroveTeledoc.Application;
 using AnroveTeledoc.Infrastructure.Postgres;
 using AnroveTeledoc.Infrastructure.Redis;
+using Serilog;
+using Serilog.Exceptions;
 
 namespace AnroveTeledoc.Web.Configuration;
 
@@ -33,6 +35,20 @@ public static class DependencyInjectionExtensions
         {
             options.LowercaseUrls = true;
         });
+
+        services.AddSerilogLogging(configuration, "AnroveTeledoc");
+
+        return services;
+    }
+
+    private static IServiceCollection AddSerilogLogging(this IServiceCollection services, IConfiguration configuration, string serviceName)
+    {
+        services.AddSerilog((sp, lc) => lc
+            .ReadFrom.Configuration(configuration)
+            .ReadFrom.Services(sp)
+            .Enrich.FromLogContext()
+            .Enrich.WithExceptionDetails()
+            .Enrich.WithProperty("ServiceName", serviceName));
 
         return services;
     }

@@ -1,6 +1,7 @@
 using AnroveTeledoc.Domain.Models.Enums;
 using AnroveTeledoc.Domain.Models.ValueObjects;
 using AnroveTeledoc.Domain.Shared;
+using AnroveTeledoc.Domain.Shared.Errors;
 using CSharpFunctionalExtensions;
 
 namespace AnroveTeledoc.Domain.Models;
@@ -41,6 +42,12 @@ public sealed class Client : Entity<Guid>
         Inn inn,
         ClientType type)
     {
+        UnitResult<Error> validateInn = ValidateInnMatchesClientType(inn, type);
+        if (validateInn.IsFailure)
+        {
+            return validateInn.Error;
+        }
+
         Guid id = Guid.CreateVersion7();
         return new Client(id, title, inn, type);
     }
@@ -50,11 +57,31 @@ public sealed class Client : Entity<Guid>
         Inn inn,
         ClientType type)
     {
+        UnitResult<Error> validateInn = ValidateInnMatchesClientType(inn, type);
+        if (validateInn.IsFailure)
+        {
+            return validateInn.Error;
+        }
+
         Title = title;
         Inn = inn;
         Type = type;
         UpdatedAt = DateTime.UtcNow;
 
         return UnitResult.Success<Error>();
+    }
+
+    private static UnitResult<Error> ValidateInnMatchesClientType(Inn inn, ClientType type)
+    {
+        bool isValid = type switch
+        {
+            ClientType.UL => inn.Value.Length == Inn.LEGAL_ENTITY_LENGTH,
+            ClientType.IP => inn.Value.Length == Inn.INDIVIDUAL_LENGTH,
+            _ => false
+        };
+
+        return isValid
+            ? UnitResult.Success<Error>()
+            : GeneralErrors.ValueIsInvalid("inn");
     }
 }

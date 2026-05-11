@@ -12,7 +12,6 @@
     <PackageReference Include="Scrutor" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Features\Clients\" />
     <Folder Include="Features\Founders\" />
   </ItemGroup>
 </Project>

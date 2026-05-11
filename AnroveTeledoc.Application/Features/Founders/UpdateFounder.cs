@@ -67,7 +67,7 @@ public sealed class UpdateFounderHandler(
         }
 
         bool innAlreadyExists = await readDbContext.FoundersQueryable.AnyAsync(
-            f => f.Id != command.FounderId && f.Inn == inn,
+            f => f.Id != command.FounderId && f.Inn.Value == inn.Value,
             ct);
 
         if (innAlreadyExists)

@@ -28,8 +28,6 @@ public record GetClientsQuery(
     GetClientsOrderBy OrderBy,
     bool Descending = true,
     string? Search = null,
-    string? Title = null,
-    string? Inn = null,
     ClientType? Type = null) : IQuery;
 
 public class GetClientsQueryValidator : AbstractValidator<GetClientsQuery>
@@ -115,18 +113,6 @@ public sealed class GetClientsHandler(
             clientsQuery = clientsQuery.Where(c =>
                 c.Title.Value.Contains(search)
                 || c.Inn.Value.Contains(search));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.Title))
-        {
-            string title = query.Title.Trim();
-            clientsQuery = clientsQuery.Where(c => c.Title.Value.Contains(title));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.Inn))
-        {
-            string inn = query.Inn.Trim();
-            clientsQuery = clientsQuery.Where(c => c.Inn.Value.Contains(inn));
         }
 
         if (query.Type.HasValue)

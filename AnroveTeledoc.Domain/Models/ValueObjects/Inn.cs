@@ -12,6 +12,12 @@ public record Inn
 
     public const int MAX_LENGTH = INDIVIDUAL_LENGTH;
 
+    private static readonly int[] _legalEntityCoefficients = [2, 4, 10, 3, 5, 9, 4, 6, 8];
+
+    private static readonly int[] _individualEleventhDigitCoefficients = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+
+    private static readonly int[] _individualTwelfthDigitCoefficients = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+
     public string Value { get; private set; }
 
     private Inn(string value) => Value = value;
@@ -35,11 +41,15 @@ public record Inn
 
     private static bool IsValid(string inn)
     {
-        if (inn.Length != LEGAL_ENTITY_LENGTH && inn.Length != INDIVIDUAL_LENGTH)
+        if (!HasValidLength(inn))
+        {
             return false;
+        }
 
         if (!inn.All(char.IsDigit))
+        {
             return false;
+        }
 
         int[] digits = inn.Select(c => c - '0').ToArray();
 
@@ -51,30 +61,31 @@ public record Inn
         };
     }
 
+    private static bool HasValidLength(string inn) =>
+        inn.Length is LEGAL_ENTITY_LENGTH or INDIVIDUAL_LENGTH;
+
     private static bool IsValidLegalEntityInn(int[] digits)
     {
-        int[] coefficients = { 2, 4, 10, 3, 5, 9, 4, 6, 8 };
-
-        int controlDigit = CalculateControlDigit(digits, coefficients);
+        int controlDigit = CalculateControlDigit(digits, _legalEntityCoefficients);
 
         return controlDigit == digits[9];
     }
 
     private static bool IsValidIndividualInn(int[] digits)
     {
-        int[] coefficientsFor11ThDigit = { 7, 2, 4, 10, 3, 5, 9, 4, 6, 8 };
-        int[] coefficientsFor12ThDigit = { 3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8 };
+        int control11 = CalculateControlDigit(digits, _individualEleventhDigitCoefficients);
+        int control12 = CalculateControlDigit(digits, _individualTwelfthDigitCoefficients);
 
-        int controlDigit11 = CalculateControlDigit(digits, coefficientsFor11ThDigit);
-        int controlDigit12 = CalculateControlDigit(digits, coefficientsFor12ThDigit);
-
-        return controlDigit11 == digits[10]
-            && controlDigit12 == digits[11];
+        return control11 == digits[10] && control12 == digits[11];
     }
 
     private static int CalculateControlDigit(int[] digits, int[] coefficients)
     {
-        int sum = coefficients.Select((t, i) => digits[i] * t).Sum();
+        int sum = 0;
+        for (int i = 0; i < coefficients.Length; i++)
+        {
+            sum += digits[i] * coefficients[i];
+        }
 
         return (sum % 11) % 10;
     }

@@ -51,13 +51,15 @@ public sealed class CreateClientHandler(
         ClientTitle? title = ClientTitle.Create(command.Title).Value;
         Inn? inn = Inn.Create(command.Inn).Value;
 
-        Client? clientWithSameTitle = await readDbContext.ClientsQueryable.FirstOrDefaultAsync(c => c.Title == title, ct);
+        Client? clientWithSameTitle = await readDbContext.ClientsQueryable
+            .FirstOrDefaultAsync(c => c.Title.Value == title.Value, ct);
         if (clientWithSameTitle != null)
         {
             return ClientsErrors.TitleAlreadyExists();
         }
 
-        Client? clientWithSameInn = await readDbContext.ClientsQueryable.FirstOrDefaultAsync(c => c.Inn == inn, ct);
+        Client? clientWithSameInn = await readDbContext.ClientsQueryable
+            .FirstOrDefaultAsync(c => c.Inn.Value == inn.Value, ct);
         if (clientWithSameInn != null)
         {
             return ClientsErrors.InnAlreadyExists();
