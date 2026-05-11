@@ -77,11 +77,9 @@ docker compose up -d --build
 - Redis-кеш для точечных чтений клиента и учредителя.
 - Seq и Serilog для логов.
 - Unit-тесты для value objects и доменных правил.
-
-## Чего не хватает
-
-- Интеграционных тестов для основных API-сценариев.
-- CI для сборки, тестов и проверки Docker-образов.
+- Интеграционные тесты основных API-сценариев через `WebApplicationFactory` и `Testcontainers`.
+- В интеграционных тестах поднимаются реальные PostgreSQL и Redis.
+- CI в GitHub Actions: restore, build, test и `docker compose build`.
 
 ## Примеры валидных ИНН
 
